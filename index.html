@@ -3,165 +3,155 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Soporte técnico y ventas de componentes</title>
-  
+  <title>Soporte Técnico & Venta de Componentes de NEFFY</title>
+  <link rel="icon" href="favicon2.ico">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
   <style>
     body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f2f2f2;
+      font-family: 'Roboto', sans-serif;
+      background: #0d1117;
+      color: #e6e6e6;
     }
 
     header {
-      background-image: url("img/mi fondo.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      color: white;
-      padding: 60px 20px;
-      text-align: center;
+      background: linear-gradient(to right, #0d6efd, #6610f2);
+      padding: 80px 20px;
       border-radius: 12px;
+      text-align: center;
+      color: white;
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3.5rem;
+      font-weight: bold;
     }
 
     nav {
-      background: #34495e;
-      padding: 10px;
+      margin: 25px 0;
       text-align: center;
     }
 
     nav button {
-      margin: 5px;
-      padding: 10px 20px;
-      border: none;
-      background: #1abc9c;
-      color: white;
-      cursor: pointer;
-      border-radius: 5px;
+      margin: 10px;
+      border-radius: 25px;
+      padding: 10px 25px;
+      font-weight: bold;
     }
 
-    nav button:hover {
-      background: #16a085;
+    h2 {
+      color: #0d6efd;
+      font-family: 'Orbitron', sans-serif;
+      margin-top: 30px;
     }
 
     section {
-      padding: 20px;
       display: none;
+      padding: 30px 0;
     }
 
     section.active {
       display: block;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     footer {
-      background: #2c3e50;
-      color: white;
-      padding: 10px;
-      text-align: center;
+      background: #161b22;
+      color: #bbb;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 2px solid #0d6efd;
     }
 
-    .producto {
-      border: 1px solid #ccc;
-      padding: 15px;
+    footer a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+
+    /* Productos */
+    .producto-card {
+      width: 220px;
       margin: 15px;
-      border-radius: 10px;
-      background: white;
-      display: inline-block;
-      width: 200px;
-      vertical-align: top;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      background: #1c1f26;
+      transition: transform 0.3s ease;
     }
 
-    .producto img {
-      width: 200px;
+    .producto-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .producto-card img {
+      width: 100%;
       height: 200px;
       object-fit: cover;
-      border-radius: 10px;
     }
 
-    .volver {
-      display: block;
-      margin: 20px auto;
-      padding: 10px 20px;
-      border: none;
-      background: #3498db;
-      color: white;
-      cursor: pointer;
-      border-radius: 5px;
+    .producto-card .card-body {
+      color: #e6e6e6;
     }
 
-    .volver:hover {
-      background: #2980b9;
+    .producto-card .btn {
+      border-radius: 20px;
+      font-size: 14px;
     }
 
-    /* Estilos del formulario de pago */
-    #pago {
-      max-width: 400px;
-      margin: 20px auto;
-      background: #83e036;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    /* Botón flotante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
     }
-
-    #pago input {
-      width: 100%;
-      padding: 10px;
-      margin: 8px 0;
-      border: 1px solid #ccc;
-      border-radius: 5px;
-    }
-
-    #pago button {
-      width: 100%;
-      padding: 10px;
-      background: #27ae60;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    #pago button:hover {
-      background: #219150;
-    }
-
-    .sectionFondo {
-      height: 100vh;
-      background-image: url('https://i.gifer.com/Q8i2.gif');
-      background-repeat: no-repeat;
-      background-size: cover;
-    }
-    
   </style>
 </head>
 
 <body>
 
   <!-- INICIO -->
-  <section id="inicio" class="active">
-    <header>
-      <h1 style="color: rgb(245, 234, 234);
-        font-family: Arial;
-        font-size: 80px;
-        ">Soporte Técnico y Venta de Componentes</h1>
+  <section id="inicio" class="active container">
+    <header class="mb-4">
+      <h1 style="color: rgb(245, 234, 234); font-size: 80px;">Soporte Técnico y Venta de Componentes con NEFFY</h1>
     </header>
 
-    <nav>
-      <button onclick="mostrarSeccion('productos')">Ver productos</button>
-      <button onclick="mostrarSeccion('mantenimiento')">Mantenimiento</button>
+    <nav class="mb-4">
+      <button class="btn btn-success" onclick="mostrarSeccion('productos')">Ver Productos</button>
+      <button class="btn btn-primary" onclick="mostrarSeccion('mantenimiento')">Mantenimiento</button>
     </nav>
 
-    <h2 style="color: red;
-      font-family: Algerian;
-      font-size: 50px;
-      ">Misión:</h2>
-
+    <h2 style="color: red; font-family: Algerian; font-size: 50px;">Misión:</h2>
     <p>Nuestra misión es ofrecer un servicio integral de soporte técnico y comercialización de componentes tecnológicos
       que responda de manera eficaz a las necesidades de nuestros clientes. Nos enfocamos en brindar atención
       personalizada, soluciones rápidas y productos de calidad que garanticen el rendimiento y la durabilidad de los
       equipos. Creemos firmemente que la tecnología debe ser una herramienta al alcance de todos, por lo que trabajamos
       con responsabilidad, compromiso y pasión, asegurando un acompañamiento constante antes, durante y después de cada
-      servicio o compra.</p>
+      servicio o compra. </p>
 
     <h2>Visión:</h2>
     <p>Nuestra visión es consolidarnos como la empresa líder en soporte técnico y venta de componentes en el mercado
@@ -169,7 +159,7 @@
       en el aliado estratégico de particulares, empresas e instituciones, contribuyendo al desarrollo tecnológico y a la
       mejora de la productividad de nuestros clientes. Nos proyectamos hacia un futuro donde la excelencia, la
       innovación y la satisfacción del cliente sean los pilares fundamentales que nos distingan y nos permitan crecer de
-      manera sostenible.</p>
+      manera sostenible. </p>
 
     <h2>Sobre nosotros</h2>
     <p>Somos una empresa dedicada al soporte técnico, mantenimiento y venta de componentes tecnológicos, comprometida en
@@ -181,81 +171,372 @@
       tecnología...</p>
   </section>
 
-  <!-- PRODUCTOS -->
+  <!-- PRODUCTOS --> <section id="productos" class="sectionFondo text-center"> 
+    <h2 class="text-white mb-4">Productos Disponibles</h2> 
+    <div class="d-flex flex-wrap justify-content-center">
+    <div class="card producto-card"> <img src="https://i.makeagif.com/media/8-07-2021/6LdsLx.gif" class="card-img-top" alt="SSD"> 
+    <div class="card-body text-center"> <h5 class="card-title">mausse gamer</h5> 
+    <p class="card-text">$185</p> 
+    <button class="btn btn-success" 
+    onclick="abrirPago('mausse gamer')">Adquirir</button> </div> </div> 
+    <div class="card producto-card"> <img src="img/placa_madre.jpg" c
+      lass="card-img-top" 
+      alt="Placa Madre"> 
+    <div class="card-body text-center">
+    <h5 class="card-title">Placa Madre</h5> 
+    <p class="card-text">$120</p>
+    <button class="btn btn-success"
+    onclick="abrirPago('Placa Madre')">Adquirir</button>
+    </div> </div>
+    <div class="card producto-card"> <img src="https://i.blogs.es/ce2650/3_pdt/450_1000.gif" 
+    class="card-img-top" 
+    alt="Placa Madre"> 
+    <div class="card-body text-center"> 
+    <h5 class="card-title">Camara web</h5> 
+    <p class="card-text">$120</p> <button class="btn btn-success" 
+    onclick="abrirPago('Camara web.')">Adquirir</button> </div>
+    </div> <div 
+    class="card producto-card"> 
+    <img src="img/grafica.jpg" class="card-img-top" 
+    alt="Tarjeta de Video"> <div class="card-body text-center"> <h5 class="card-title">Tarjeta de Video</h5>
+    <p class="card-text">$250</p> <button class="btn btn-success" onclick="abrirPago('Tarjeta de Video')">Adquirir</button>
+    </div> </div> 
+    <div class="card producto-card"> 
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFPVLr3-qmQ3NGBi1w5ytjVzEzMPoRVBTvRQ&s" 
+    class="card-img-top" alt="Tarjeta de Video"> <div class="card-body text-center">
+    <h5 class="card-title">RJ45</h5> <button class="btn btn-success" onclick="abrirPago('RJ45')">Adquirir</button>
+    <p class="card-text">$250</p> </div> </div> <div class="card producto-card">
+    <img src="https://i.gifer.com/origin/e5/e5b9f32b7a4bbeb6d45d4423a7483591_w200.gif" 
+    class="card-img-top" alt="Tarjeta de Video"> <div class="card-body text-center">
+    <h5 class="card-title">control de play station 4</h5> <button class="btn btn-success"
+    onclick="abrirPago('control de play station 4')">Adquirir</button>
+    <p class="card-text">$250</p> </div> </div> <div class="card producto-card">
+    <img src="img/disco_duro.jpg" class="card-img-top" alt="Disco Duro">
+    <div class="card-body text-center"> <h5 class="card-title">Disco Duro</h5> 
+    <p class="card-text">$280</p> 
+    <button class="btn btn-success" onclick="abrirPago('Disco Duro')">Adquirir</button> 
+    </div> </div>
+    <div class="card producto-card"> 
+    <img src="https://i5.walmartimages.com/asr/ec64635e-cbc7-4370-8618-a3f34dce6b83.9509db26f099619462d8b2e34d702c8d.gif" 
+    class="card-img-top"
+     alt="Monitor"> <div class="card-body text-center"> 
+    <h5 class="card-title">teclado gamer</h5> 
+    <p class="card-text">$320</p> <button class="btn btn-success" 
+    onclick="abrirPago('teclado gamer')">Adquirir</button>
+   </div> </div> 
+   <div class="card producto-card">
+     <img src="img/fuente.jpg" class="card-img-top" 
+     alt="Fuente"> <div class="card-body text-center">
+       <h5 class="card-title">Fuente</h5> 
+       <p class="card-text">$450</p> <button class="btn btn-success" 
+       onclick="abrirPago('Fuente')">Adquirir</button> 
+      </div> </div> <div class="card producto-card"> 
+      <img src="img/procesador.jpg"
+     class="card-img-top" alt="Procesador"> 
+   <div class="card-body text-center"> 
+  <h5 class="card-title">Procesador</h5> 
+  <p class="card-text">$250</p> 
+  <button class="btn btn-success"
+   onclick="abrirPago('Procesador')">Adquirir</button> 
+  </div> </div> 
+  <div class="card producto-card"> 
+    <img src="img/ram.jpg" 
+    class="card-img-top"
+     alt="RAM"> <div class="card-body text-center">
+     <h5 class="card-title">RAM</h5> 
+     <p class="card-text">$250</p>
+     <button class="btn btn-success" 
+     onclick="abrirPago('RAM')">Adquirir</button> 
+    </div> </div> <div class="card producto-card">
+   <img src="https://i.pinimg.com/originals/e1/d2/9e/e1d29e77742678750cf7a1d143696f14.gif" 
+   class="card-img-top" alt="SSD">
+    <div class="card-body text-center"> 
+    <h5 class="card-title">audifonos gamer</h5>
+   <p class="card-text">$279</p> 
+   <button class="btn btn-success" 
+   onclick="abrirPago('audifonos gamer')">Adquirir</button> 
+   </div> </div> 
+   <div class="card producto-card"> 
+   <img src="https://s.alicdn.com/@sc04/kf/H4d53146e0f7d4b43bd2b89b7aeb584a3O/Wholesale-Mini-Pen-Drive-Twister-USB-Flash-Drive-1GB-2GB-4GB-8GB-16GB-32GB-64GB-128GB-USB-2.0-HOT-Promotional-Gifs.jpg_300x300.jpg" 
+   class="card-img-top" 
+   alt="SSD"> 
+   <div class="card-body text-center"> 
+    <h5 class="card-title">USB</h5> 
+    <p class="card-text">$279</p>
+   <button class="btn btn-success"
+   onclick="abrirPago('USB')">Adquirir</button>
+   </div> </div> 
+   <div class="card producto-card"> 
+    <img src="https://i.pinimg.com/originals/11/84/e4/1184e4f1496381601fb163e243adc8fc.gif" 
+    class="card-img-top" alt="SSD"> <div class="card-body text-center">
+    <h5 class="card-title">SSD</h5> 
+    <p class="card-text">$180</p>
+    <button class="btn btn-success" onclick="abrirPago('SSD')">Adquirir</button>
+    </div> </div> 
+    <div class="card producto-card"> 
+    <img src="https://www.brother.com.mx/-/media/brother/product-catalog-media/images/2025/07/22/15/17/dcpt530dw.gif" 
+    class="card-img-top" alt="SSD"> 
+    <div class="card-body text-center"> 
+    <h5 class="card-title">impresora</h5>
+   <p class="card-text">$180</p>
+    <button class="btn btn-success" 
+    onclick="abrirPago('impresora')"
+   >Adquirir</button> 
+   </div> </div>
+   <div class="card producto-card"> 
+   <img src="https://toqen.pe/web/image/product.template/4911/image_512" 
+   class="card-img-top" alt="SSD"> 
+   <div class="card-body text-center"> 
+  <h5 class="card-title">Cable de red</h5>
+   <p class="card-text">$180</p>
+   <button class="btn btn-success" 
+   onclick="abrirPago('Cable de red')">Adquirir</button> 
+   </div> </div> 
+   <div class="card producto-card"> 
+   <img src="https://www.sceptre.com/support/image/keyfeature/211005140123_C345W-2560UN.gif" 
+   class="card-img-top" alt="Monitor"> 
+   <div class="card-body text-center"> 
+   <h5 class="card-title">Monitor</h5> 
+   <p class="card-text">$320</p> 
+   <button class="btn btn-success" 
+   onclick="abrirPago('Monitor')">Adquirir</button> 
+  </div> </div> 
+  <div class="card producto-card"> 
+    <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWMxYXB6c2I3N3MyNWVxMWNmbzUwcjVpdHl3bGJ0a2s3eDRvdGJqNSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l4FGlUCM8YSlNUVVu/giphy.gif" 
+    class="card-img-top" 
+    alt="Monitor"> 
+  <div class="card-body text-center"> 
+   <h5 class="card-title">CPU Gamer</h5> 
+   <p class="card-text">$320</p> <button
+   class="btn btn-success" onclick="abrirPago('CPU')">Adquirir</button> 
+   </div> </div> 
+   </div> <button class="btn btn-warning mt-4" 
+   onclick="mostrarSeccion('inicio')"
+   >Regresar</button> </section>
+   
+   <!-- MANTENIMIENTO -->
+  <section id="mantenimiento" class="container my-5">
+    <h2 class="text-center mb-4">Mantenimiento</h2>
 
-  <section id="productos" class="sectionFondo">
-    <h2>Productos disponibles</h2>
+    <!-- Carrusel -->
+    <div id="carouselMantenimiento" class="carousel slide mx-auto mb-4" style="max-width:600px;" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carouselMantenimiento" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carouselMantenimiento" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carouselMantenimiento" data-bs-slide-to="2"></button>
+      </div>
 
-    <div class="producto">
-      <img src="img/placa_madre.jpg" alt="Placa Madre">
-      <h3>Placa Madre</h3>
-      <p>Precio: $120</p>
-      <button onclick="abrirPago('Placa Madre')">Adquirir</button>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="img/neffy1.jpg" class="d-block w-100 rounded"
+               style="height:250px; object-fit:contain; background:#000;" alt="Mantenimiento 1">
+        </div>
+        <div class="carousel-item">
+          <img src="img/neffy3.jpg" class="d-block w-100 rounded"
+               style="height:250px; object-fit:contain; background:#000;" alt="Mantenimiento 2">
+        </div>
+        <div class="carousel-item">
+          <img src="img/neffy4.jpg" class="d-block w-100 rounded"
+               style="height:250px; object-fit:contain; background:#000;" alt="Mantenimiento 3">
+        </div>
+      </div>
+
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselMantenimiento" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselMantenimiento" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
     </div>
 
-    <div class="producto">
-      <img src="img/grafica.jpg" alt="Tarjeta de Video">
-      <h3>Tarjeta de Video</h3>
-      <p>Precio: $250</p>
-      <button onclick="abrirPago('Tarjeta de Video')">Adquirir</button>
+    <!-- Tarjetas de mantenimiento -->
+<div class="row row-cols-1 row-cols-md-2 g-4">
+  <div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgb(110, 104, 92); color: white;">
+      <div>
+        <h5>Mantenimiento Preventivo</h5>
+        <p>Revisión completa de hardware y limpieza interna de computadoras y laptops para prevenir fallas.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Mantenimiento%20Preventivo"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
     </div>
+  </div>
 
-    <div class="producto">
-      <img src="img/disco_duro.jpg" alt="disco_duro">
-      <h3>disco_duro</h3>
-      <p>Precio: $280</p>
-      <button onclick="abrirPago('disco_duro')">Adquirir</button>
+  <div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgb(85, 71, 71); color: white;">
+      <div>
+        <h5>Mantenimiento Correctivo</h5>
+        <p>Solución de problemas de hardware, software y configuración de sistemas operativos.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Mantenimiento%20Correctivo"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
     </div>
+  </div>
 
-    <div class="producto">
-      <img src="img/fuente.jpg" alt="fuente">
-      <h3>fuente</h3>
-      <p>Precio: $450</p>
-      <button onclick="abrirPago('fuente')">Adquirir</button>
+  <div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgb(106, 121, 85); color: white;">
+      <div>
+        <h5>Activación de Office</h5>
+        <p>Activación de Office 100% confiable y con especialista en el área.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Activación%20de%20Office"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
     </div>
+  </div>
 
-    <div class="producto">
-      <img src="img/procesador.jpg" alt="procesador">
-      <h3>procesador</h3>
-      <p>Precio: $250</p>
-      <button onclick="abrirPago('procesador')">Adquirir</button>
+  <div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgb(52, 85, 83); color: white;">
+      <div>
+        <h5>Actualización de Componentes</h5>
+        <p>Instalación de RAM, discos SSD, tarjetas gráficas y más para mejorar el rendimiento.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Actualización%20de%20Componentes"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
     </div>
+  </div>
 
-    <div class="producto">
-      <img src="img/ram.jpg" alt="ram">
-      <h3>ram</h3>
-      <p>Precio: $250</p>
-      <button onclick="abrirPago('ram')">Adquirir</button>
+  <div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgba(97, 84, 84, 0.638); color: white;">
+      <div>
+        <h5>Asesoría Técnica</h5>
+        <p>Orientación sobre la compra de componentes y soluciones tecnológicas según tus necesidades.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Asesoría%20Técnica"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
     </div>
+  </div><div class="col">
+    <div class="card p-3 d-flex justify-content-between align-items-start" style="background-color: rgb(239, 193, 77); color: white;">
+      <div>
+        <h5>Activación de Windows</h5>
+        <p>Activación de Windows 100% con especialista en el área y si ningun tipo de preoblemas.</p>
+      </div>
+      <a href="https://wa.me/51923477737?text=Hola NEFFY,%20quiero%20adquirir%20el%20servicio%20de%20Activación%20de%20Office"
+         target="_blank" class="btn btn-success btn-sm mt-2">Adquirir</a>
+    </div>
+  </div>
+</div>
 
-    <button class="volver" onclick="mostrarSeccion('inicio')">Regresar</button>
+    <button class="btn btn-warning mt-4" onclick="mostrarSeccion('inicio')">Regresar</button>
   </section>
 
-  <!-- MANTENIMIENTO -->
-  <section id="mantenimiento">
-    <h2>Servicio de Mantenimiento</h2>
-    <p>Ofrecemos mantenimiento preventivo y correctivo para computadoras y laptops...</p>
+<!-- PAGO -->
+<section id="pago" class="container mt-4 pago-formulario">
+  <h2 class="text-center text-white mb-3">💳 Formulario de Pago</h2>
+  <p id="productoSeleccionado" class="text-center text-light"></p>
 
-    <button class="volver" onclick="mostrarSeccion('inicio')">Regresar</button>
-  </section>
+  <form>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Nombre en la tarjeta" id="nombreTarjeta">
+    </div>
+    <div class="mb-3">
+      <!-- .+51 923 477 737 -->
+      <input type="text" class="form-control" placeholder="Número de tarjeta (16 dígitos)" id="numeroTarjeta" maxlength="16">
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="Fecha de expiración (MM/AA)" id="expiracion">
+    </div>
+    <div class="mb-3">
+      <input type="text" class="form-control" placeholder="CVV" id="cvv" maxlength="3">
+    </div>
+    <button type="button" class="btn btn-success w-100 pagar-btn" onclick="procesarPago()">✨ Pagar Ahora</button>
+    <button type="button" class="btn btn-secondary w-100 mt-2" onclick="mostrarSeccion('productos')">Cancelar</button>
+  </form>
+  <h1 style="color: rgb(245, 234, 234); font-size: 20px;">SIMULADOR DE LA TARGETA</h1>
+  <h1 style="color: rgb(245, 234, 234); font-size: 15px;">Numero de Tarjeta:1234567812345678</h1>
+  <h1 style="color: rgb(245, 234, 234); font-size: 15px;">Fecha de Expiracion:12/30<h1></h1>
+    </strong> para simular un pago exitoso.</small>
+</section>
 
-  <!-- PAGO -->
-  <section id="pago">
-    <h2>Formulario de Pago</h2>
-    <p id="productoSeleccionado"></p>
-    <input type="text" placeholder="Nombre en la tarjeta" id="nombreTarjeta">
-    <input type="text" placeholder="Número de tarjeta (16 dígitos)" id="numeroTarjeta" maxlength="16">
-    <input type="text" placeholder="Fecha de expiración (MM/AA)" id="expiracion">
-    <input type="text" placeholder="CVV" id="cvv" maxlength="3">
-    <button onclick="procesarPago()">Pagar</button>
-    <button class="volver" onclick="mostrarSeccion('productos')">Cancelar</button>
-  </section>
+<style>
+  /* Fondo oscuro con luces en el borde */
+  .pago-formulario {
+    background: #111;
+    padding: 25px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 255, 200, 0.5);
+    animation: borderGlow 3s linear infinite;
+  }
 
-  <footer>
-    &copy; 2025 Todos los derechos reservados | correo: vilcheneffarius@gmail.com | Cel: +51 923 477 737
-    |
-    <a href="https://facebook.com" target="_blank" style="color:white;">Facebook</a>
+  @keyframes borderGlow {
+    0% {
+      box-shadow: 0 0 10px #ff0000, 0 0 20px #ff7300, 0 0 40px #fffb00;
+    }
+    33% {
+      box-shadow: 0 0 10px #48ff00, 0 0 20px #00ffd5, 0 0 40px #002bff;
+    }
+    66% {
+      box-shadow: 0 0 10px #7a00ff, 0 0 20px #ff00f7, 0 0 40px #ff0051;
+    }
+    100% {
+      box-shadow: 0 0 10px #ff0000, 0 0 20px #ff7300, 0 0 40px #fffb00;
+    }
+  }
+
+  
+/* Inputs */
+  .pago-formulario .form-control {
+    background: #7dad0c;
+    border: 2px solid #a934a7;
+    color: rgb(244, 26, 33);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .pago-formulario .form-control:focus {
+    border-color: #00ffcc;
+    box-shadow: 0 0 10px #00ffcc;
+    background: #000;
+    color: #0f0;
+  }
+
+/* Inputs */
+  .pago-formulario .form-control {
+    background: #222;
+    border: 2px solid #444;
+    color: white;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .pago-formulario .form-control:focus {
+    border-color: #d4ee12;
+    box-shadow: 0 0 10px #e33517;
+    background: #0b07ea;  
+    color: rgb(57, 219, 251);
+  }
+
+</style>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark text-white text-center p-3 mt-4">
+   &copy; 2025 Todos los derechos reservados | 
+Correo: <a href="mailto:vilcheneffarius@gmail.com">vilcheneffarius@gmail.com</a> | 
+Cel: <a href="https://wa.me/51923477737?text=Hola,%20deseo%20más%20información%20sobre%20el%20negocio%20de%20soporte%20técnico" target="_blank">+51 923 477 737</a> |
+<a href="https://www.facebook.com/neffy.parimango" target="_blank">Facebook</a>
+
+    <a href="https://www.facebook.com/neffy.parimango" target="_blank"
   </footer>
+   <!-- Botón flotante WhatsApp -->
+<a href="https://wa.me/51923477737?text=Hola NEFFY,%20deseo%20más%20información%20sobre %20tu%20negocio%20de%20soporte%20técnico" 
+   class="whatsapp-float" target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" 
+       alt="WhatsApp" style="width:60px; height:60px;">
+</a>
+
+<style>
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+</style>
+
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <script>
     function mostrarSeccion(id) {
@@ -264,8 +545,7 @@
     }
 
     function abrirPago(producto) {
-      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
-      document.getElementById("pago").classList.add("active");
+      mostrarSeccion("pago");
       document.getElementById("productoSeleccionado").textContent = "Estás comprando: " + producto;
     }
 
@@ -273,12 +553,11 @@
       const numero = document.getElementById("numeroTarjeta").value;
       const cvv = document.getElementById("cvv").value;
 
-      // Tarjeta válida de ejemplo (simulada)
-      const tarjetaValida = "1234567812345678";
+      const tarjetaValida = "1234567812345678"; // <-- Aquí va tu número válido
       const cvvValido = "123";
 
       if (numero === tarjetaValida && cvv === cvvValido) {
-        alert("Pago realizado con éxito ✅");
+        alert("Pago realizado con éxito ✅GRACIAS POR SU COMPRA");
         mostrarSeccion("inicio");
       } else {
         alert("Error: tarjeta no válida ❌");
@@ -286,5 +565,4 @@
     }
   </script>
 </body>
-
 </html>
